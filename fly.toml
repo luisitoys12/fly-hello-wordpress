@@ -1,27 +1,23 @@
-app = "fly-hello-wordpress"
+# fly.toml app configuration file generated for fly-hello-wordpress on 2026-04-18T03:06:36Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-[env]
-WORDPRESS_CONFIG_EXTRA = "define(\"MYSQL_CLIENT_FLAGS\", MYSQLI_CLIENT_SSL);"
+app = 'fly-hello-wordpress'
+primary_region = 'ams'
 
-[[services]]
-# note: the default WordPress image listens on port 80, rather than the more common 8080:
-internal_port = 80
-protocol = "tcp"
+[build]
 
-[services.concurrency]
-hard_limit = 50
-soft_limit = 25
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
-[[services.ports]]
-handlers = ["tls", "http"]
-port = 443
-
-[[services.ports]]
-handlers = ["http"]
-port = 80
-force_https = true
-
-[[services.tcp_checks]]
-grace_period = "1s"
-interval = 5000
-timeout = 2000
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256
